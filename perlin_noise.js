@@ -36,29 +36,33 @@ export class PerlinNoise {
         return a + t * (b - a);
     }
 
+    /**
+     * @param {number} hash
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     */
     grad(hash, x, y, z) {
         const h = hash & 15;
 
         const u = (h < 8 ? x : y);
-        /*
-        let v;
-        if (h < 4) {
-            v = y;
-        } else if (h === 12 || h === 14) {
-            v = x;
-        } else {
-            v = z;
-        }
-        */
         const v = (h < 4 ? y : (h === 12 || h === 14 ? x : z));
 
         return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
     }
 
+    /**
+     * @param {number} t
+     */
     normalize(t) {
         return (t + 1) / 2;
     }
 
+    /**
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     */
     noise(x, y = 0, z = 0) {
         const X = (Math.floor(x) & 255);
         const Y = (Math.floor(y) & 255);
