@@ -1,7 +1,7 @@
 export class PerlinNoise {
     constructor() {
-        /** @type {Uint16Array} */
-        const permutation = new Uint16Array(256);
+        /** @type {Uint8Array} */
+        const permutation = new Uint8Array(256);
         for (let i = 0; i < 256; i++) {
             permutation[i] = i;
         }
@@ -11,8 +11,8 @@ export class PerlinNoise {
             [permutation[i], permutation[j]] = [permutation[j], permutation[i]];
         }
 
-        /** @type {Uint16Array} */
-        this.p = new Uint16Array(512);
+        /** @type {Uint8Array} */
+        this.p = new Uint8Array(512);
         for (let i = 0; i < 512; i++) {
             this.p[i] = permutation[(i & 255)];
         }
@@ -60,8 +60,9 @@ export class PerlinNoise {
 
     /**
      * @param {number} x
-     * @param {number} y
-     * @param {number} z
+     * @param {number} [y=0]
+     * @param {number} [z=0]
+     * @returns {number} -1 ~ 1
      */
     noise(x, y = 0, z = 0) {
         const X = (Math.floor(x) & 255);
@@ -119,5 +120,35 @@ export class PerlinNoise {
         );
 
         return Math.max(-1, Math.min(1, value));
+    }
+
+    /**
+     * @description Fractal Brownian Motion
+     * @param {number} x
+     * @param {number} [y=0]
+     * @param {number} [z=0]
+     * @param {number} [octaves=4]
+     * @param {number} [persistence=0.5]
+     * @param {number} [lacunarity=2.0]
+     * @returns {number} -1 ~ 1
+     */
+    fbm(x, y = 0, z = 0, octaves = 4, persistence = 0.5, lacunarity = 2.0) {
+        if (octaves <= 0) {
+            return 0;
+        }
+        let total = 0;
+        let frequency = 1;
+        let amplitude = 1;
+        let maxValue = 0;
+
+        for (let i = 0; i < octaves; i++) {
+            total += this.noise(x * frequency, y * frequency, z * frequency) * amplitude;
+            maxValue += amplitude;
+
+            amplitude *= persistence;
+            frequency *= lacunarity;
+        }
+
+        return total / maxValue;
     }
 }
