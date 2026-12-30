@@ -127,9 +127,9 @@ export class PerlinNoise {
      * @param {number} x
      * @param {number} [y=0]
      * @param {number} [z=0]
-     * @param {number} [octaves=4]
-     * @param {number} [persistence=0.5]
-     * @param {number} [lacunarity=2.0]
+     * @param {number} [octaves=4] ノイズの数
+     * @param {number} [persistence=0.5] 振幅の減衰の割合
+     * @param {number} [lacunarity=2.0] 周波数の増加の割合
      * @returns {number} -1 ~ 1
      */
     fbm(x, y = 0, z = 0, octaves = 4, persistence = 0.5, lacunarity = 2.0) {
