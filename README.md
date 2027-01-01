@@ -1,9 +1,13 @@
 # perlin noise
 * JavascriptのPerlinNoiseクラス
-* インスタンスを生成
-  ```javascript
-   const pn = new PerlinNoise();
-  ```
+* constructor
+  * ```javascript
+      constructor(seed: number) : void
+    ```
+  * 例
+    ```javascript
+      const pn = new PerlinNoise(0);
+    ```
 * noiseメソッド
   * 戻り値は`-1`以上`1`以下
   * ```javascript
@@ -15,7 +19,7 @@
     ```
   * 使用例
     ```javascript
-    const pn = new PerlinNoise();
+    const pn = new PerlinNoise(0);
     console.log(pn.noise(0.1, 0, 0.02));
     ```
 * fbmメソッド
@@ -33,8 +37,6 @@
     ```
   * 使用例
     ```javascript
-    const pn = new PerlinNoise();
+    const pn = new PerlinNoise(0);
     console.log(pn.fbm(0.2, 0.1, 0.3));
     ```
-* seed値に未対応です。
-* seed値{`number` | `string`}に対応させるつもりです。

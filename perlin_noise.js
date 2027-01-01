@@ -1,5 +1,21 @@
 export class PerlinNoise {
-    constructor() {
+    /**
+     * @param {number} [seed=Math.floor(Math.random() * (2 ** 32))]
+     */
+    constructor(seed = Math.floor(Math.random() * (2 ** 32))) {
+        if (!Number.isSafeInteger(seed)) {
+            throw new TypeError("seed must be a safe integer");
+        }
+
+        let state = seed >>> 0;
+        const random = () => {
+            state += 0x6D2B79F5;
+            let value = state;
+            value = Math.imul(value ^ (value >>> 15), value | 1);
+            value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+            return ((value ^ (value >>> 14)) >>> 0) / 2 ** 32;
+        };
+
         /** @type {Uint8Array} */
         const permutation = new Uint8Array(256);
         for (let i = 0; i < 256; i++) {
@@ -7,7 +23,7 @@ export class PerlinNoise {
         }
 
         for (let i = 255; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
+            const j = Math.floor(random() * (i + 1));
             [permutation[i], permutation[j]] = [permutation[j], permutation[i]];
         }
 

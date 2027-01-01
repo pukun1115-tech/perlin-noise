@@ -27,7 +27,7 @@
             canvas.width = width;
             canvas.height = height;
 
-            const pn = new PerlinNoise();
+            const pn = new PerlinNoise(1);
 
             function mainLoop() {
                 const imageData = ctx.createImageData(width, height);
