@@ -4,15 +4,37 @@
   ```javascript
    const pn = new PerlinNoise();
   ```
-* デフォルトノイズ
-  ```javascript
-  const pn = new PerlinNoise();
-  console.log(pn.noise(x: number, y?: number, z?: number));
-  ```
-* フラクタルブラウン運動によるノイズ
-  ```javascript
-  const pn = new PerlinNoise();
-  console.log(pn.fbm(x: number, y?: number, z?: number, octaves?: number, persistence?: number, lacunarity?: number));
-  ```
+* noiseメソッド
+  * 戻り値は`-1`以上`1`以下
+  * ```javascript
+    noise(
+        x: number,
+        y?: number,
+        z?: number
+    ) : number
+    ```
+  * 使用例
+    ```javascript
+    const pn = new PerlinNoise();
+    console.log(pn.noise(0.1, 0, 0.02));
+    ```
+* fbmメソッド
+  * noiseメソッドの結果を合成したノイズ
+  * 戻り値は`-1`以上`1`以下
+  * ```javascript
+    fbm(
+        x: number,
+        y?: number,
+        z?: number,
+        octaves?: number,
+        persistence?: number,
+        lacunarity?: number
+    ) : number
+    ```
+  * 使用例
+    ```javascript
+    const pn = new PerlinNoise();
+    console.log(pn.fbm(0.2, 0.1, 0.3));
+    ```
 * seed値に未対応です。
 * seed値{number | string}に対応させるつもりです。
