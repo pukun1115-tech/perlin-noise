@@ -19,16 +19,16 @@
     console.log(pn.noise(0.1, 0, 0.02));
     ```
 * fbmメソッド
-  * noiseメソッドの結果を合成したノイズ
+  * noiseメソッドの結果を重ねたノイズ
   * 戻り値は`-1`以上`1`以下
   * ```javascript
     fbm(
         x: number,
         y?: number,
         z?: number,
-        octaves?: number,
-        persistence?: number,
-        lacunarity?: number
+        octaves?: number, //重ねるノイズの数
+        persistence?: number, //振幅の減衰の割合
+        lacunarity?: number //周波数の増加の割合
     ) : number
     ```
   * 使用例
@@ -37,4 +37,4 @@
     console.log(pn.fbm(0.2, 0.1, 0.3));
     ```
 * seed値に未対応です。
-* seed値{number | string}に対応させるつもりです。
+* seed値{`number` | `string`}に対応させるつもりです。
