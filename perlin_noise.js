@@ -52,13 +52,6 @@ export class PerlinNoise {
     }
 
     /**
-     * @param {number} t
-     */
-    normalize(t) {
-        return (t + 1) / 2;
-    }
-
-    /**
      * @param {number} x
      * @param {number} [y=0]
      * @param {number} [z=0]
